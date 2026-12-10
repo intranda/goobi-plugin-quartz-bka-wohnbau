@@ -16,7 +16,6 @@ import java.util.List;
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
 import org.apache.commons.configuration.reloading.FileChangedReloadingStrategy;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang3.StringUtils;
 import org.goobi.beans.GoobiProperty;
 import org.goobi.beans.GoobiProperty.PropertyOwnerType;
@@ -35,6 +34,7 @@ import de.intranda.digiverso.pdf.exception.PDFReadException;
 import de.intranda.digiverso.pdf.exception.PDFWriteException;
 import de.sub.goobi.config.ConfigPlugins;
 import de.sub.goobi.config.ConfigurationHelper;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.BeanHelper;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.ScriptThreadWithoutHibernate;
@@ -526,7 +526,7 @@ public class BkaWohnbauQuartzPlugin extends AbstractGoobiJob {
      */
     public List<BkaWohnbauCollection> parseConfiguration() {
         config = ConfigPlugins.getPluginConfig(getJobName());
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         config.setReloadingStrategy(new FileChangedReloadingStrategy());
         List<HierarchicalConfiguration> collectionConfigs = config.configurationsAt("./collection");
 
